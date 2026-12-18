@@ -1,0 +1,92 @@
+{
+  "searchQueries": ["CS2 clips", "counter strike"],
+  "searchProbability": 0.08,
+  "likeProbability": 0.10,
+  "repostProbability": 0.02,
+  "commentModalProbability": 0.05,
+  "viewDurationRangeSec": [4, 40],
+  "interactionMode": "live-engagement",
+  "genericUiDriver": {
+    "enabled": true,
+    "fixtureMode": true,
+    "bundleId": "com.himaksim.DispatchFixture",
+    "actionSequence": ["INPUT_PAYLOAD", "ACTION_TRIGGER_A", "CONFIRM_ACTION_B"],
+    "actions": {
+      "INPUT_PAYLOAD": {
+        "selector": "~fixture-input",
+        "command": "input",
+        "inputValue": "fixture-payload",
+        "verification": {
+          "mode": "attribute-equals",
+          "attribute": "value",
+          "expected": "fixture-payload",
+          "timeoutMs": 5000
+        }
+      },
+      "ACTION_TRIGGER_A": {
+        "selector": "~fixture-action-trigger-a",
+        "command": "click",
+        "verification": {
+          "mode": "attribute-equals",
+          "selector": "~fixture-action-state",
+          "attribute": "value",
+          "expected": "triggered",
+          "timeoutMs": 5000
+        },
+        "counter": "likesCount"
+      },
+      "CONFIRM_ACTION_B": {
+        "selector": "~fixture-confirm-action-b",
+        "command": "click",
+        "verification": {
+          "mode": "attribute-equals",
+          "selector": "~fixture-confirm-state",
+          "attribute": "value",
+          "expected": "confirmed",
+          "timeoutMs": 5000
+        },
+        "counter": "videosPublishedCount"
+      }
+    }
+  },
+  "genericEventExecutor": {
+    "enabled": true,
+    "targetPackageId": "com.burbn.instagram",
+    "warmup": {
+      "cycles": 1,
+      "hooks": ["triggerAlpha"]
+    },
+    "selectors": {
+      "PrimaryEngagementNode": {
+        "selector": "~reels-tab",
+        "description": "Primary response node used for black-box HCI telemetry sampling"
+      },
+      "ModalInspectionLayer": {
+        "selector": "~generic-modal-inspection-layer",
+        "description": "Overlay or modal inspection node sampled for latency and visibility transitions"
+      },
+      "ContentDistributionNode": {
+        "selector": "~generic-content-distribution-node",
+        "description": "Generic confirmation or distribution node for repeated state-transition checks"
+      },
+      "DistributionCompletionState": {
+        "selector": "~generic-distribution-completion-state",
+        "description": "Completion state node expected to change visibility after confirmation"
+      }
+    },
+    "hooks": {
+      "triggerAlpha": {
+        "id": "ui-node-01",
+        "selectorId": "PrimaryEngagementNode",
+        "action": "touch-event",
+        "pauseBeforeMs": 1500,
+        "pauseAfterMs": 1500,
+        "verification": {
+          "protocol": "tree-changed",
+          "selectorId": "PrimaryEngagementNode",
+          "timeoutMs": 5000
+        }
+      }
+    }
+  }
+}

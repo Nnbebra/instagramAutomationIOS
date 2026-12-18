@@ -1,0 +1,24 @@
+name: DispatchFixture
+options:
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  DispatchFixture:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: DispatchFixture
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.himaksim.DispatchFixture
+        PRODUCT_NAME: DispatchFixture
+        TARGETED_DEVICE_FAMILY: "1"

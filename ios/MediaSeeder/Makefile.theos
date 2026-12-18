@@ -1,0 +1,11 @@
+ARCHS = arm64
+TARGET = iphone:clang:16.5:15.0
+
+include $(THEOS)/makefiles/common.mk
+
+APPLICATION_NAME = MediaSeeder
+MediaSeeder_FILES = Sources/MediaSeederApp.swift
+MediaSeeder_SWIFTFLAGS = -parse-as-library
+MediaSeeder_FRAMEWORKS = Foundation UIKit Photos SwiftUI AVFoundation CoreGraphics CryptoKit
+
+include $(THEOS_MAKE_PATH)/application.mk

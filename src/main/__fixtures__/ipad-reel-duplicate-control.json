@@ -1,0 +1,163 @@
+{
+  "provenance": "Two independent full-cycle captures of the same physical iPad Reel on 2026-11-10",
+  "device": "f4c8e7b9bf415c1347bdfe7c2a8cecd89acda53a",
+  "profileId": "gloomycod13166",
+  "postId": "DfjN_6Yoq26",
+  "first": {
+    "durationSeconds": 25.947351081034483,
+    "frames": [
+      {
+        "atSeconds": 1.6865778202672417,
+        "hash": "604b22a35d68b298",
+        "pHash": "c291d2cec1b36c6e",
+        "squarePHash": "8a113e4eb3b1d46e",
+        "informative": true
+      },
+      {
+        "atSeconds": 3.632629151344828,
+        "hash": "604bb359b8748434",
+        "pHash": "c3d69183d0b96667",
+        "squarePHash": "c3543f6330b8d24f",
+        "informative": true
+      },
+      {
+        "atSeconds": 5.838153993232759,
+        "hash": "606b76b978696974",
+        "pHash": "d1d61681d23f6d68",
+        "squarePHash": "e15604213ebfd7c8",
+        "informative": true
+      },
+      {
+        "atSeconds": 8.04367883512069,
+        "hash": "3061a93d375697eb",
+        "pHash": "d2d79d92c669283a",
+        "squarePHash": "d26d2d16c7e12639",
+        "informative": true
+      },
+      {
+        "atSeconds": 10.249203677008621,
+        "hash": "d04e9d742d2ba775",
+        "pHash": "d6c1d296c569342f",
+        "squarePHash": "96693a94cb70738d",
+        "informative": true
+      },
+      {
+        "atSeconds": 12.584465274301726,
+        "hash": "60cb568b7934acf1",
+        "pHash": "c3d61082dfbd6269",
+        "squarePHash": "c35c21623dbed165",
+        "informative": true
+      },
+      {
+        "atSeconds": 14.789990116189655,
+        "hash": "e8978466162eadc1",
+        "pHash": "91d6d4c2a758696e",
+        "squarePHash": "8b767867a699602e",
+        "informative": true
+      },
+      {
+        "atSeconds": 17.12525171348276,
+        "hash": "18545b4aa7975bc6",
+        "pHash": "91c3d79649267879",
+        "squarePHash": "956b86db69649925",
+        "informative": true
+      },
+      {
+        "atSeconds": 19.59025006618104,
+        "hash": "3814234a4713b846",
+        "pHash": "91c3d79469247a79",
+        "squarePHash": "916b87d965249d65",
+        "informative": true
+      },
+      {
+        "atSeconds": 21.925511663474136,
+        "hash": "b6ad3b2ed71dedf5",
+        "pHash": "c3c29598d24c6f3b",
+        "squarePHash": "c3632d3a33ccc987",
+        "informative": true
+      },
+      {
+        "atSeconds": 24.260773260767245,
+        "hash": "584c272a2d9209da",
+        "pHash": "97d085d3e9346669",
+        "squarePHash": "974c916b2db66d12",
+        "informative": true
+      }
+    ]
+  },
+  "second": {
+    "durationSeconds": 25.655553028834312,
+    "frames": [
+      {
+        "atSeconds": 2.308999772595088,
+        "hash": "604bb643b8b4951c",
+        "pHash": "c2d41782d4b86e6f",
+        "squarePHash": "8a543f6730b8d44f",
+        "informative": true
+      },
+      {
+        "atSeconds": 4.489721780046005,
+        "hash": "e0e7564bb9900578",
+        "pHash": "c2d41783d0b8676f",
+        "squarePHash": "c2542f6738b8c64f",
+        "informative": true
+      },
+      {
+        "atSeconds": 6.7987215526410925,
+        "hash": "6043767968690967",
+        "pHash": "c1d71681f39e6368",
+        "squarePHash": "c1520c613ebfdbc8",
+        "informative": true
+      },
+      {
+        "atSeconds": 9.10772132523618,
+        "hash": "78e3e22bb91aa667",
+        "pHash": "96d3d096c56a383d",
+        "squarePHash": "96697894cf4b3073",
+        "informative": true
+      },
+      {
+        "atSeconds": 11.416721097831267,
+        "hash": "0872af6659cc4a29",
+        "pHash": "95d3869a442a7d6b",
+        "squarePHash": "9c47abdd62b81724",
+        "informative": true
+      },
+      {
+        "atSeconds": 13.725720870426356,
+        "hash": "32656b6318b9b6b2",
+        "pHash": "c691d6c6b0b84d6b",
+        "squarePHash": "c4396f663190d74e",
+        "informative": true
+      },
+      {
+        "atSeconds": 16.034720643021444,
+        "hash": "c2580e944e5383c8",
+        "pHash": "93d68c926c2f336a",
+        "squarePHash": "934c89526cb76ab5",
+        "informative": true
+      },
+      {
+        "atSeconds": 18.34372041561653,
+        "hash": "5814130a270f9976",
+        "pHash": "93c2d6914b247a6f",
+        "squarePHash": "956a86db6d1c9964",
+        "informative": true
+      },
+      {
+        "atSeconds": 20.780997953355794,
+        "hash": "4eb59a0d1732c664",
+        "pHash": "94c6c396d949366b",
+        "squarePHash": "946d63b6c9947552",
+        "informative": true
+      },
+      {
+        "atSeconds": 23.21827549109505,
+        "hash": "1eaa152413529606",
+        "pHash": "96c58b964f29346e",
+        "squarePHash": "b64898d64bb156ab",
+        "informative": true
+      }
+    ]
+  }
+}

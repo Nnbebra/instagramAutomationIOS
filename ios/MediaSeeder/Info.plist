@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>MediaSeeder</string>
+  <key>UIFileSharingEnabled</key>
+  <true/>
+  <key>LSSupportsOpeningDocumentsInPlace</key>
+  <true/>
+  <key>NSPhotoLibraryAddUsageDescription</key>
+  <string>Import test videos into the photo library</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>Inventory videos in the photo library for duplicate checks</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Transfer requested video inventory and address selected resources to the verifier on your local network</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+</dict>
+</plist>
+

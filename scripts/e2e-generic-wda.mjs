@@ -1,0 +1,53 @@
+import { writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const port = Number(process.env.UI_E2E_REMOTE_DEBUGGING_PORT ?? 9223);
+
+async function waitForTarget(timeoutMs = 60_000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const targets = await fetch(`http://127.0.0.1:${port}/json`).then(response => response.json());
+      const target = targets.find(item => item.type === 'page' && item.url.includes('localhost'))
+        ?? targets.find(item => item.type === 'page');
+      if (target?.webSocketDebuggerUrl) return target;
+    } catch { /* Electron is still starting. */ }
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  throw new Error(`Electron DevTools target did not appear on port ${port}`);
+}
+
+const target = await waitForTarget();
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, { once: true });
+  socket.addEventListener('error', reject, { once: true });
+});
+let nextId = 0;
+const pending = new Map();
+socket.addEventListener('message', event => {
+  const payload = JSON.parse(event.data);
+  const resolver = pending.get(payload.id);
+  if (!resolver) return;
+  pending.delete(payload.id);
+  payload.error ? resolver.reject(new Error(payload.error.message)) : resolver.resolve(payload.result);
+});
+function command(method, params = {}) {
+  const id = ++nextId;
+  socket.send(JSON.stringify({ id, method, params }));
+  return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+}
+async function evaluate(expression) {
+  const result = await command('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
+  return result.result.value;
+}
+
+await Promise.all([command('Page.enable'), command('Runtime.enable')]);
+const report = await evaluate('window.testStand.runGenericWdaTest()');
+await new Promise(resolve => setTimeout(resolve, 750));
+const screenshot = await command('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+const dashboardPath = path.join(report.artifactsDirectory, 'ui_dashboard_generic_wda.png');
+await writeFile(dashboardPath, Buffer.from(screenshot.data, 'base64'));
+process.stdout.write(`${JSON.stringify({ ...report, dashboardPath }, null, 2)}\n`);
+socket.close();

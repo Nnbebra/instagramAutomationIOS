@@ -1,0 +1,32 @@
+name: MediaSeeder
+options:
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  MediaSeeder:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: MediaSeeder
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSPhotoLibraryAddUsageDescription: Import test videos into the photo library
+        NSPhotoLibraryUsageDescription: Inventory videos in the photo library for duplicate checks
+        NSLocalNetworkUsageDescription: Transfer requested video inventory and address selected resources to the verifier on your local network
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.himaksim.MediaSeeder
+        PRODUCT_NAME: MediaSeeder
+        TARGETED_DEVICE_FAMILY: "1,2"
+

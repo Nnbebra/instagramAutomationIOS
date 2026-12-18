@@ -1,0 +1,128 @@
+{
+  "name": "ios-rpa-test-stand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Electron control panel for Appium/WebDriverAgent iOS UI testing",
+  "author": "Instagram Flow QA",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "server": "tsx src/main/server.ts",
+    "build": "electron-vite build",
+    "dist": "npm run build && electron-builder --win nsis",
+    "dist:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-local-installer.ps1",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run --testTimeout=30000 --hookTimeout=30000 --maxWorkers=2",
+    "test:live-recap": "npx tsx scripts/live_recap_test.ts",
+    "analyze:overnight": "node scripts/analyze-overnight-run.mjs",
+    "analyze:ipad-photos-queue": "node scripts/run-ipad-photos-queue-analysis.mjs",
+    "live:ipad-photos-inventory": "node scripts/run-live-ipad-photos-inventory.mjs",
+    "live:ipad-profile-inventory": "node scripts/run-live-ipad-profile-inventory.mjs",
+    "live:ipad-picker-inventory": "node scripts/run-live-ipad-picker-inventory.mjs",
+    "smoke:wda": "node scripts/smoke-wda.mjs",
+    "wda:xctest": "py -m tidevice -u 28524b0cfd99874281c1f9cc998870c9f4137c2c xctest -B com.himaksim.WebDriverAgentRunner.xctrunner",
+    "wda:relay": "py -m tidevice -u 28524b0cfd99874281c1f9cc998870c9f4137c2c relay 8100 8100",
+    "smoke:production": "node scripts/smoke-production.mjs",
+    "smoke:reels-swipe": "node scripts/smoke-reels-swipe.mjs",
+    "smoke:longevity-readonly": "node scripts/longevity-reels-readonly.mjs",
+    "smoke:live-controlled": "node scripts/live-controlled-instagram.mjs",
+    "smoke:live-neutral": "node scripts/live-neutral-endurance.mjs",
+    "e2e:electron-ui": "node scripts/e2e-electron-ui.mjs",
+    "e2e:multi-account-neutral": "node scripts/e2e-multi-account-neutral.mjs",
+    "e2e:isolated-dispatch": "node scripts/e2e-isolated-event-dispatch.mjs",
+    "e2e:generic-wda": "node scripts/e2e-generic-wda.mjs",
+    "e2e:generic-event": "node scripts/e2e-generic-event.mjs",
+    "telemetry:empirical": "node scripts/run-empirical-telemetry.mjs",
+    "smoke:live-publish": "node scripts/live-controlled-publish.mjs",
+    "inspect:instagram": "node scripts/inspect-instagram.mjs",
+    "appium": "appium --address 127.0.0.1 --port 4723 --base-path /",
+    "appium:install-xcuitest": "appium driver install --source=npm appium-xcuitest-driver@12.1.1"
+  },
+  "dependencies": {
+    "appium": "3.6.0",
+    "archiver": "7.0.1",
+    "plist": "3.1.0",
+    "pngjs": "^7.0.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "uuid": "10.0.0",
+    "webdriverio": "9.30.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.2",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.2.0",
+    "@wdio/ocr-service": "^2.2.10",
+    "appium-xcuitest-driver": "12.1.1",
+    "electron": "43.2.0",
+    "electron-builder": "26.15.3",
+    "electron-vite": "5.0.0",
+    "ffmpeg-static": "^5.3.0",
+    "typescript": "7.0.2",
+    "vite": "7.3.6",
+    "vitest": "4.1.10"
+  },
+  "overrides": {
+    "brace-expansion": "5.0.8",
+    "uuid": "10.0.0",
+    "plist": "3.1.0",
+    "archiver": "7.0.1",
+    "env-paths": "2.2.1"
+  },
+  "build": {
+    "appId": "com.himaksim.instagramflow.iphone11",
+    "productName": "Instagram Flow iPhone 11",
+    "artifactName": "Instagram-Flow-iPhone-11-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "scripts/device_screen_streamer.py",
+      "runtime-config.json",
+      "package.json",
+      "scripts/local_mediaseeder_usb.py",
+      "scripts/local_photos_asset_hash.py",
+      "scripts/local-video-ocr.ps1"
+    ],
+    "asarUnpack": [
+      "node_modules/**/*",
+      "scripts/device_screen_streamer.py",
+      "scripts/local_mediaseeder_usb.py",
+      "scripts/local_photos_asset_hash.py",
+      "scripts/local-video-ocr.ps1"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Instagram Flow iPhone 11"
+    },
+    "extraResources": [
+      {
+        "from": "node_modules/ffmpeg-static/ffmpeg.exe",
+        "to": "bin/ffmpeg.exe"
+      }
+    ]
+  }
+}
